@@ -243,7 +243,7 @@ const CARDS = [
   },
   {
     id: 'kyllikki1', character: 'kyllikki', weight: 4,
-    text: 'Kyllikki kysyy, kuinka kauan moottori vielä asuu keittiössä.',
+    text: 'Kyllikin vanhemmat tulevat syömään. Keittiön pöydällä on moottori.',
     verses: ['Kone keittiön kadotti,', 'öljyt tippuvi ovelle.'],
     left: { name: 'Siirrä se eteiseen', verses: ['Kone muutti käytävähän,', 'kengät muuttivat pihalle.'], effect: { nerves: 3, condition: 4 }, flag: 'kyllikki' },
     right: { name: 'Siivoa kaikki', verses: ['Keittiö on puhdas, kirkas,', 'pyyhkeet kaikki öljyisinä.'], effect: { nerves: -4 }, extraWeeks: 1 },
@@ -252,7 +252,7 @@ const CARDS = [
     id: 'kyllikki2', character: 'kyllikki', weight: 7,
     when: (state) => state.flags.kyllikki >= 1,
     text: 'Hääpäivä. Kyllikki varasi pöydän kahdelle. Samana iltana ovat varaosamessut.',
-    verses: ['Kumpi kulta, kumpi kallis,', 'vene vaiko vanha vaimo?'],
+    verses: ['Kumpi kulta, kumpi kallis,', 'messut vaiko meidän ilta?'],
     left: { name: 'Mene messuille', verses: ['Ostin messuilta osia,', 'illallinen jäähtyi yksin.'], effect: { money: -9, condition: 11 }, flag: 'kyllikki' },
     right: { name: 'Mene illalliselle', verses: ['Kaunis ilta, kuutamoinen,', 'kahdesti puhuin venosta.'], effect: { money: -8, nerves: 9 } },
   },
@@ -440,9 +440,9 @@ const CARDS = [
   },
   {
     id: 'kyllikkiAfloat', character: 'kyllikki', afloat: true,
-    text: 'Kyllikki lähti mukaan ja hymyilee. Sitten hän kysyy, kuuluuko lattian olla märkä.',
+    text: 'Kyllikki lähti mukaan. Hän katsoo lattialla lainehtivaa vettä ja sitten sinua.',
     verses: ['Kaunis ilta, kastui sukka,', 'mikä piippavi perällä?'],
-    left: { name: 'Se kuuluu asiaan', verses: ['Kyllikki sanani uskoi,', 'vesi nousi nilkkoihini.'], effect: { nerves: 6, condition: -13 } },
+    left: { name: 'Se kuuluu asiaan', verses: ['Kulmat nousi Kyllikillä,', 'vesi nousi nilkkoihini.'], effect: { nerves: 6, condition: -13 } },
     right: { name: 'Tunnusta kaikki', verses: ['Tunnustin, hän otti ruorin,', 'minä äyskäröin perässä.'], effect: { nerves: -13, condition: 3 } },
   },
   {
@@ -532,7 +532,7 @@ const ENDINGS = [
   {
     id: 'flowerBed',
     name: 'Kukkapenkki',
-    text: 'Vene hajosi pukille. Kyllikki näki siinä heti mahdollisuuden.',
+    text: 'Vene hajosi pukille. Kunta merkitsi sen viheralueeksi.',
     verses: [
       'Kylki kaatui, kaari katkes,',
       'emä|puukin jo pölisi.',
