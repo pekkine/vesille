@@ -23,10 +23,9 @@ body {
   overscroll-behavior: none;
 }
 
-/* The top of the sky, so the browser bars blend into the landscape */
 body {
   margin: 0;
-  background: #1b2830;
+  background: #4b3b48;
   color: var(--paper);
   font: 1.0625rem/1.35 var(--text-font);
   overflow: hidden;
@@ -50,6 +49,17 @@ button {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Safari 26 tints its bottom bar with a fixed element at the bottom edge; 4 px of it shows */
+#bottom-tint {
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 12px;
+  background: var(--tar);
 }
 
 #floating {
@@ -87,7 +97,7 @@ button {
     max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 #stats {
@@ -206,6 +216,7 @@ button {
   position: absolute;
   top: -3px;
   bottom: -3px;
+  left: var(--at);
   width: 2px;
   margin-left: -1px;
   background: var(--tar);
@@ -213,6 +224,7 @@ button {
 
 #months {
   display: grid;
+  grid-template-columns: var(--months);
   font-size: 0.875rem;
   line-height: 1;
   color: var(--mist);
@@ -227,6 +239,7 @@ button {
   position: relative;
   flex: 1;
   min-height: 0;
+  padding-bottom: 16px; /* room for the tilted deck under the card */
   display: grid;
   place-items: center;
   touch-action: pan-y;
@@ -400,14 +413,15 @@ button {
   display: none;
 }
 
-#buttons button,
+#buttons,
 #status,
 #deck {
   transition: opacity .2s;
 }
 
-.outcome-open :is(#buttons button, #status, #deck) {
-  opacity: .3;
+.outcome-open :is(#buttons, #status, #deck) {
+  opacity: .12;
+  filter: grayscale(1);
 }
 
 @keyframes outcome {
@@ -522,7 +536,7 @@ button {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   width: min(100%, 352px);
-  margin: 6px auto 0;
+  margin: auto;
 }
 
 #buttons button {
@@ -540,9 +554,20 @@ button {
   box-shadow: 0 3px 0 #5a1f14;
 }
 
+#buttons button {
+  transition: transform .12s, opacity .12s, background-color .12s;
+}
+
 #buttons button.selected,
 #buttons button:active {
-  background: #c25238;
+  background: #d0603f;
+  box-shadow: 0 0 0 3px var(--paper), 0 3px 0 #5a1f14;
+  transform: scale(1.05);
+}
+
+/* While a card is tilted, the other choice fades */
+#buttons:has(.selected) button:not(.selected) {
+  opacity: .45;
 }
 
 #buttons svg {
@@ -568,7 +593,7 @@ button {
     height: 32px;
   }
   #game {
-    gap: 6px;
+    gap: 10px;
     padding-block: 6px 8px;
   }
   #buttons button {
@@ -576,30 +601,79 @@ button {
   }
 }
 
-/* Phone on its side: stats and summer on top, the buttons on both sides of a wide card */
+/* Phone on its side: stats on the left and the summer as a vertical timeline on the right, both next to the card */
 @media (orientation: landscape) and (max-height: 520px) {
   #game {
     max-width: 900px;
     display: grid;
-    grid-template-columns: minmax(112px, 1fr) minmax(0, 270px) minmax(0, 270px) minmax(112px, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
-      "stats stats summer summer"
-      "left table table right";
-    gap: 8px 12px;
+      "stats table summer"
+      ". buttons .";
+    justify-content: center;
+    gap: 10px 20px;
     padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+  }
+  /* As tall as the card: the table leaves 16 px under it for the deck */
+  #stats,
+  #summer-row {
+    width: 7.5rem;
+    margin-bottom: 16px;
   }
   #stats {
     grid-area: stats;
-    padding: 12px 6px 6px;
+    grid-template-columns: 1fr;
+    align-content: space-evenly;
+    padding: 8px 6px;
   }
-  .stat svg {
-    width: 32px;
-    height: 32px;
+  .stat {
+    justify-content: start;
   }
   #summer-row {
     grid-area: summer;
-    align-content: center;
+    grid-template-columns: 8px 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px 8px;
+    padding: 10px 8px 12px;
+    background: #17110ed9;
+    border-radius: 14px;
+  }
+  #status {
+    grid-column: span 2;
+    text-align: start;
+    text-shadow: none;
+    text-wrap: balance;
+  }
+  #summer {
+    width: 8px;
+    height: auto;
+    background: linear-gradient(var(--paper) var(--elapsed), #4a3d35 var(--elapsed));
+  }
+  #summer.danger {
+    background: linear-gradient(var(--glow) var(--elapsed), #4a3d35 var(--elapsed));
+  }
+  #summer b {
+    top: var(--at);
+    bottom: auto;
+    left: -3px;
+    right: -3px;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  #summer i {
+    left: -10px;
+    top: 50%;
+    margin: -3.5px 0 0;
+  }
+  #months {
+    grid-template-columns: none;
+    grid-template-rows: var(--months);
+    text-shadow: none;
+  }
+  #months span {
+    padding: 2px 0 0;
   }
   #table {
     grid-area: table;
@@ -614,7 +688,7 @@ button {
     flex-direction: row;
   }
   #picture {
-    flex: 0 0 38%;
+    flex: 0 0 45%;
     min-height: 0;
   }
   #picture:has(.invoice) {
@@ -622,6 +696,17 @@ button {
   }
   .invoice {
     font-size: 0.8125rem;
+  }
+  @media (max-width: 720px) {
+    #game {
+      column-gap: 12px;
+    }
+    #picture {
+      flex-basis: 36%;
+    }
+    #picture:has(.invoice) {
+      flex-basis: 70%;
+    }
   }
   #content {
     flex: 1;
@@ -640,19 +725,35 @@ button {
     gap: 6px;
   }
   #buttons {
-    display: contents;
+    grid-area: buttons;
+    width: 100%;
   }
   #buttons button {
+    min-height: 48px;
+  }
+  #intro {
+    width: min(100% - 16px, 44rem);
+  }
+  #intro[open] {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    column-gap: 24px;
+  }
+  #intro-title {
+    grid-column: 1;
+    grid-row: 1 / 3;
     align-self: center;
-    flex-direction: column;
-    min-height: 96px;
   }
-  #left-button {
-    grid-area: left;
+  #intro p {
+    grid-column: 2;
   }
-  #buttons #right-button {
-    grid-area: right;
-    flex-direction: column-reverse;
+  #intro p:first-of-type {
+    margin-top: 0;
+  }
+  #intro form {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 0;
   }
 }
 

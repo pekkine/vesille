@@ -256,3 +256,5 @@ introScreen.addEventListener('close', guide);
 
 start();
 introScreen.showModal();
+// Focus goes to the start button; show the text from the top anyway
+introScreen.scrollTop = 0;

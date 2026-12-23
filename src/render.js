@@ -85,12 +85,12 @@ const MONTHS = [
 const weekPercent = (week) => ((week - START_WEEK) / (END_WEEK - START_WEEK)) * 100;
 const monthWidths = MONTHS.map(([, week], i) => (MONTHS[i + 1]?.[1] ?? END_WEEK) - week);
 
-element('months').style.gridTemplateColumns = monthWidths.map((width) => `${width}fr`).join(' ');
+element('months').style.setProperty('--months', monthWidths.map((width) => `${width}fr`).join(' '));
 element('months').innerHTML = MONTHS.map(([name]) => `<span>${name}</span>`).join('');
 element('summer').insertAdjacentHTML(
   'beforeend',
   MONTHS.slice(1)
-    .map(([, week]) => `<b style="left: ${weekPercent(week)}%"></b>`)
+    .map(([, week]) => `<b style="--at: ${weekPercent(week)}%"></b>`)
     .join(''),
 );
 
