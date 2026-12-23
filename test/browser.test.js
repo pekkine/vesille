@@ -25,7 +25,7 @@ async function openAt(changes, viewport) {
   const errors = trackErrors(page);
   await page.goto(PAGE);
   await page.evaluate((changes) => {
-    introScreen.close();
+    closeIntro();
     stopGuide();
     state = { ...state, ...changes };
     if (state.ending) endRound();
@@ -133,8 +133,8 @@ test('a choice shows its real effect before the next card', async () => {
     'Uusi akku, uusi lasku,\nkukkaro kevyt kuin kaarna.',
   );
   const stats = await page.innerText('#outcome-stats');
-  assert.match(stats, /Rahat\s+▼ −12/);
-  assert.match(stats, /Vene\s+▲ \+8/);
+  assert.match(stats, /Rahat\s+▼\s+−12/);
+  assert.match(stats, /Vene\s+▲\s+\+8/);
   assert.match(await page.innerText('#outcome-time'), /^1 viikko kului/);
   const box = await outcome.boundingBox();
   assert.ok(box.y + box.height <= 600, 'outcome fits on the screen');
@@ -177,17 +177,19 @@ test('every card fits on a phone screen', async () => {
   }
 });
 
-test('the new round button of every ending fits on the screen', async () => {
-  for (const { id } of ENDINGS) {
-    const { page, errors } = await openAt(
-      { ending: id, afloat: true, score: 3 },
-      { width: 360, height: 700 },
-    );
-    const bottom = await page.evaluate(
-      () => document.getElementById('new-round').getBoundingClientRect().bottom,
-    );
-    assert.ok(bottom <= 700, id);
-    await page.close();
-    assert.deepEqual(errors, []);
+test('the first view of every ending fits on the screen, down to the link to the collection', async () => {
+  for (const viewport of [
+    { width: 360, height: 600 },
+    { width: 844, height: 340 },
+  ]) {
+    for (const { id } of ENDINGS) {
+      const { page, errors } = await openAt({ ending: id, afloat: true, score: 3 }, viewport);
+      const bottom = await page.evaluate(
+        () => document.getElementById('collection-box').getBoundingClientRect().bottom,
+      );
+      assert.ok(bottom <= viewport.height, `${id} ${viewport.width}`);
+      await page.close();
+      assert.deepEqual(errors, []);
+    }
   }
 });

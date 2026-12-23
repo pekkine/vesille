@@ -87,7 +87,7 @@ module.exports = [
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...shared('endRound', 'renderCard', 'stopGuide', 'introScreen'),
+        ...shared('endRound', 'renderCard', 'stopGuide', 'closeIntro'),
         state: 'writable',
       },
     },

@@ -42,11 +42,12 @@
 <div id="bottom-tint"></div>
 
 <main id="game">
-  <div id="stats" role="group" aria-label="Mittarit"></div>
-  <div id="summer-row">
-    <p id="status" aria-live="polite"></p>
-    <div id="summer" role="meter" aria-label="Kesää jäljellä" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-    <div id="months" aria-hidden="true"></div>
+  <div id="meters">
+    <div id="stats" role="group" aria-label="Mittarit"></div>
+    <div id="summer-row">
+      <div id="summer" role="meter" aria-label="Kesää jäljellä" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div id="months" aria-hidden="true"></div>
+    </div>
   </div>
 
   <div id="table">
@@ -60,6 +61,12 @@
       </div>
       <div id="stamp" aria-hidden="true"></div>
     </article>
+    <section id="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Vesille venosen mieli<small>Ensi viikolla, hyvinki?</small></h1>
+      <p>Olet Lemminkäinen. On vappu, ja vene seisoo pihalla pukeilla. Tavoite on saada se vesille ennen syysnostoa ja pitää siellä mahdollisimman monta viikkoa. Useimmiten vene ei pääse vesille ollenkaan.</p>
+      <p>Pyyhkäise korttia vasemmalle tai oikealle. Jokainen valinta vie kesästä viikon tai enemmän ja vaikuttaa rahoihin, hermoihin tai veneen kuntoon. Kesä päättyy kesken, jos jokin mittari tyhjenee tai täyttyy.</p>
+      <button id="start-summer">Aloita kesä</button>
+    </section>
     <section id="outcome" hidden aria-live="polite" aria-labelledby="outcome-verses">
       <p id="outcome-choice"></p>
       <h2 id="outcome-verses"></h2>
@@ -80,32 +87,30 @@
   </div>
 </main>
 
-<dialog id="intro" aria-labelledby="intro-title">
-  <h1 id="intro-title">Vesille venosen mieli<small>Ensi viikolla, hyvinki?</small></h1>
-  <p>Olet Lemminkäinen. On vappu, ja vene seisoo pihalla pukeilla. Tavoite on saada se vesille ennen syysnostoa ja pitää siellä mahdollisimman monta viikkoa. Useimmiten vene ei pääse vesille ollenkaan.</p>
-  <p>Pyyhkäise korttia vasemmalle tai oikealle. Jokainen valinta vie kesästä viikon tai enemmän ja vaikuttaa rahoihin, hermoihin tai veneen kuntoon. Kesä päättyy kesken, jos jokin mittari tyhjenee tai täyttyy.</p>
-  <form method="dialog">
-    <button id="start-summer" autofocus>Aloita kesä</button>
-  </form>
-</dialog>
-
 <dialog id="ending" aria-labelledby="ending-name">
   <div id="ending-content">
-    <article id="ending-card">
-      <div id="ending-image"></div>
-      <div>
-        <h1 id="ending-name"></h1>
-        <p id="ending-text"></p>
-        <p id="ending-verses"></p>
+    <section id="ending-main">
+      <article id="ending-card">
+        <div id="ending-image"></div>
+        <div>
+          <h1 id="ending-name"></h1>
+          <p id="ending-text"></p>
+          <p id="ending-verses"></p>
+        </div>
+      </article>
+      <div id="result">
+        <p><b id="score"></b><span id="score-label"></span></p>
+        <p><b id="record"></b><span id="record-label"></span></p>
       </div>
-    </article>
-    <div id="result">
-      <p><b id="score"></b><span id="score-label"></span></p>
-      <p><b id="record"></b><span id="record-label"></span></p>
-    </div>
-    <button id="new-round" autofocus>Uusi kesä</button>
-    <h2 id="collection-title"></h2>
-    <ul id="collection" role="list"></ul>
+      <button id="new-round" autofocus>Uusi kesä</button>
+      <details id="collection-box">
+        <summary>
+          <span id="collection-title"></span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </summary>
+        <ul id="collection" role="list"></ul>
+      </details>
+    </section>
   </div>
 </dialog>
 

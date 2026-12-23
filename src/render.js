@@ -101,7 +101,6 @@ function renderSummer(state) {
   bar.setAttribute('aria-valuenow', Math.round(left));
   bar.setAttribute('aria-valuetext', `${weeksLeft(state)} syysnostoon`);
   bar.classList.toggle('danger', left < 18);
-  element('status').textContent = statusText(state);
 }
 
 function renderStats(state) {
@@ -111,10 +110,10 @@ function renderStats(state) {
 }
 
 function outcomeRow({ name, icon }, change) {
-  const sign = change > 0 ? '▲ +' : '▼ −';
-  return `<li class="${change > 0 ? 'up' : 'down'}">
+  const up = change > 0;
+  return `<li class="${up ? 'up' : 'down'}">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="${icon}"/></svg>
-    <span>${name}</span><b>${sign}${Math.abs(change)}</b>
+    <span>${name}</span><i>${up ? '▲' : '▼'}</i><b>${up ? '+' : '−'}${Math.abs(change)}</b>
   </li>`;
 }
 

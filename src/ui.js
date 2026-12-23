@@ -6,7 +6,7 @@ const FLICK = { distance: 30, speed: 0.5 }; // a shorter drag is enough if it is
 
 const card = element('card');
 const stamp = element('stamp');
-const introScreen = element('intro');
+const intro = element('intro');
 const endingScreen = element('ending');
 const buttons = { left: element('left-button'), right: element('right-button') };
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -97,6 +97,7 @@ function afterChoice(side) {
 }
 
 function play(side) {
+  if (!intro.hidden) return;
   if (outcomeTimer) return continueAfterOutcome();
   if (locked || state.ending) return;
   stopGuide();
@@ -171,7 +172,7 @@ function cancelArrow() {
 addEventListener('keydown', (event) => {
   if (event.key === 'Escape') cancelArrow();
   const side = ARROWS[event.key];
-  if (!side || introScreen.open || endingScreen.open) return;
+  if (!side || !intro.hidden || endingScreen.open) return;
   event.preventDefault();
   if (outcomeTimer) return continueAfterOutcome();
   if (event.repeat || locked) return;
@@ -219,6 +220,13 @@ element('collection').addEventListener('click', (event) => {
   endingScreen.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 });
 
+const collectionBox = element('collection-box');
+collectionBox.addEventListener('toggle', () => {
+  if (!collectionBox.open) return;
+  const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+  collectionBox.scrollIntoView({ behavior, block: 'start' });
+});
+
 // Esc closes the dialog without a new round, so start one here
 endingScreen.addEventListener('close', () => {
   if (state.ending) start();
@@ -233,6 +241,7 @@ function endRound() {
 
   showEnding(state.ending, memory);
   showResult(state, memory, newRecord);
+  collectionBox.open = false;
   endingScreen.showModal();
   // Focus goes to the new round button; show the ending from the top anyway
   endingScreen.scrollTop = 0;
@@ -252,9 +261,16 @@ element('outcome').addEventListener('click', () => outcomeTimer && continueAfter
 element('new-round').addEventListener('click', start);
 element('on-stands').innerHTML = boat() + stands;
 element('floating').innerHTML = `<g>${boat()}</g>`;
-introScreen.addEventListener('close', guide);
+/* The intro lies on the table in the card's place until the summer starts */
+function closeIntro() {
+  intro.hidden = true;
+  document.body.classList.remove('intro-open');
+  guide();
+}
+element('start-summer').addEventListener('click', closeIntro);
+addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !intro.hidden) closeIntro();
+});
 
 start();
-introScreen.showModal();
-// Focus goes to the start button; show the text from the top anyway
-introScreen.scrollTop = 0;
+document.body.classList.add('intro-open');
