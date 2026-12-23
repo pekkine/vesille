@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Vesille venosen mieli</title>
+<meta name="description" content="Kalevalamittainen korttipeli veneen omistamisen ihanuudesta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vesille venosen mieli: ensi viikolla, hyvinki?">
+<meta property="og:description" content="Kalevalamittainen korttipeli veneen omistamisen ihanuudesta.">
+<meta property="og:locale" content="fi_FI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="text-scale" content="scale">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="landscape" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2830"/><stop offset=".6" stop-color="#5d4650"/><stop offset="1" stop-color="#c8704f"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d5648"/><stop offset=".5" stop-color="#2c3a42"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
+  <circle cx="905" cy="474" r="34" fill="#ffd9ad"/>
+  <path fill="#4a3a40" d="M0 500l60-40 80 20 90-46 120 40 110-30 140 36 120-44 130 44 120-32 110 30 120-26v70H0z"/>
+  <path fill="#241d1f" d="M0 520v-50l14-34 12 30 14-46 16 48 14-30 14 34 16-60 18 60 14-28 14 30 18-50 16 50 20-26 24 34 60 6h130l60 2zM1200 520v-56l-16-44-14 40-16-60 -18 62-14-30-16 34-14-50-18 54-16-24-20 30-60 4-120 20z"/>
+  <path fill="url(#water)" d="M0 516h1200v284H0z"/>
+  <path fill="#ffd9ad" opacity=".35" d="M880 520h50l24 60h-90zM860 590h100l10 10H846zM850 616h118l8 8H838z"/>
+  <path fill="#17110e" d="M0 800V640q120-40 330-16 120 20 150 90 40 60 200 86z"/>
+  <g transform="translate(96 560)">
+    <path fill="#7d2d1d" d="M-90 90V-20L-10-84 70-20V90z"/>
+    <path fill="#5a1f14" d="M20 90V-60l50 40V90z"/>
+    <path fill="#1c1411" d="M-104-10L-10-96 84-10l-8 10-86-74-86 74z"/>
+    <path fill="#e8e5d8" d="M-50 12h40v36h-40z"/>
+    <path fill="#f6c98a" d="M-46 16h15v28h-15zM-27 16h15v28h-15z"/>
+  </g>
+  <g id="on-stands" transform="translate(300 604) scale(1.1)"></g>
+  <g id="floating" transform="translate(935 612) scale(1.2)"></g>
+</svg>
+
+<main id="game">
+  <div id="stats" role="group" aria-label="Mittarit"></div>
+  <div id="summer-row">
+    <p id="status" aria-live="polite"></p>
+    <div id="summer" role="meter" aria-label="Kesää jäljellä" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div id="months" aria-hidden="true"></div>
+  </div>
+
+  <div id="table">
+    <div id="deck"></div>
+    <article id="card" aria-live="polite">
+      <div id="picture"></div>
+      <div id="content">
+        <h2 id="name"></h2>
+        <p id="text"></p>
+        <p id="verses"></p>
+      </div>
+      <div id="stamp" aria-hidden="true"></div>
+    </article>
+    <section id="outcome" hidden aria-live="polite" aria-labelledby="outcome-verses">
+      <p id="outcome-choice"></p>
+      <h2 id="outcome-verses"></h2>
+      <ul id="outcome-stats" role="list"></ul>
+      <p id="outcome-time"></p>
+    </section>
+  </div>
+
+  <div id="buttons">
+    <button id="left-button">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span></span>
+    </button>
+    <button id="right-button">
+      <span></span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</main>
+
+<dialog id="intro" aria-labelledby="intro-title">
+  <h1 id="intro-title">Vesille venosen mieli<small>Ensi viikolla, hyvinki?</small></h1>
+  <p>Olet Lemminkäinen. On vappu, ja vene on pihalla pukeilla. Saa se vesille ennen syysnostoa ja pidä se siellä mahdollisimman monta viikkoa.</p>
+  <p>Pyyhkäise korttia vasemmalle tai oikealle. Jokainen valinta vie ainakin viikon kesästä. Jos rahat, hermot tai vene loppuvat tai täyttyvät, kesä päättyy siihen.</p>
+  <p>Yleensä se ei onnistu.</p>
+  <form method="dialog">
+    <button id="start-summer" autofocus>Aloita kesä</button>
+  </form>
+</dialog>
+
+<dialog id="ending" aria-labelledby="ending-name">
+  <div id="ending-content">
+    <article id="ending-card">
+      <div id="ending-image"></div>
+      <div>
+        <h1 id="ending-name"></h1>
+        <p id="ending-text"></p>
+        <p id="ending-verses"></p>
+      </div>
+    </article>
+    <div id="result">
+      <p><b id="score"></b><span id="score-label"></span></p>
+      <p><b id="record"></b><span id="record-label"></span></p>
+    </div>
+    <button id="new-round" autofocus>Uusi kesä</button>
+    <h2 id="collection-title"></h2>
+    <ul id="collection" role="list"></ul>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="images.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
