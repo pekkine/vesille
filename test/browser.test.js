@@ -163,6 +163,7 @@ test('every card fits on a phone screen', async () => {
   for (const viewport of [
     { width: 360, height: 600 },
     { width: 390, height: 664 },
+    { width: 844, height: 340 },
   ]) {
     for (const { id } of CARDS) {
       const { page, errors } = await openAt({ card: id }, viewport);
